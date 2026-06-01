@@ -1,0 +1,97 @@
+import random
+data = [
+    {"name": "Aarav Mehta", "followers": 120000, "country": "India"},
+    {"name": "Sophia Johnson", "followers": 850000, "country": "USA"},
+    {"name": "Lucas Silva", "followers": 430000, "country": "Brazil"},
+    {"name": "Emma Brown", "followers": 670000, "country": "UK"},
+    {"name": "Hiro Tanaka", "followers": 250000, "country": "Japan"},
+    {"name": "Olivia Martin", "followers": 910000, "country": "Canada"},
+    {"name": "Mateo González", "followers": 300000, "country": "Mexico"},
+    {"name": "Isabella Rossi", "followers": 780000, "country": "Italy"},
+    {"name": "Chen Wei", "followers": 500000, "country": "China"},
+    {"name": "Fatima Khan", "followers": 150000, "country": "Pakistan"},
+    {"name": "David Müller", "followers": 620000, "country": "Germany"},
+    {"name": "Amelia Clarke", "followers": 400000, "country": "Australia"},
+    {"name": "Noura Al-Farsi", "followers": 220000, "country": "UAE"},
+    {"name": "Pierre Dubois", "followers": 350000, "country": "France"},
+    {"name": "Elena Petrova", "followers": 270000, "country": "Russia"},
+    {"name": "Diego Fernández", "followers": 560000, "country": "Spain"},
+    {"name": "Chloe Wilson", "followers": 800000, "country": "New Zealand"},
+    {"name": "Ahmed Hassan", "followers": 190000, "country": "Egypt"},
+    {"name": "Maria Lopez", "followers": 710000, "country": "Argentina"},
+    {"name": "Joon Park", "followers": 650000, "country": "South Korea"}
+]
+
+print(''' __    __  __            __                                                   
+|  \  |  \|  \          |  \                                                  
+| $$  | $$ \$$  ______  | $$____    ______    ______                          
+| $$__| $$|  \ /      \ | $$    \  /      \  /      \                         
+| $$    $$| $$|  $$$$$$\| $$$$$$$\|  $$$$$$\|  $$$$$$\                        
+| $$$$$$$$| $$| $$  | $$| $$  | $$| $$    $$| $$   \$$                        
+| $$  | $$| $$| $$__| $$| $$  | $$| $$$$$$$$| $$                              
+| $$  | $$| $$ \$$    $$| $$  | $$ \$$     \| $$                              
+ \$$   \$$ \$$ _\$$$$$$$ \$$   \$$  \$$$$$$$ \$$                              
+              |  \__| $$                                                      
+               \$$    $$                                                      
+                \$$$$$$                                                       
+                               __                                             
+                              |  \                                            
+                              | $$  ______   __   __   __   ______    ______  
+                              | $$ /      \ |  \ |  \ |  \ /      \  /      \ 
+                              | $$|  $$$$$$\| $$ | $$ | $$|  $$$$$$\|  $$$$$$\
+                              | $$| $$  | $$| $$ | $$ | $$| $$    $$| $$   \$$
+                              | $$| $$__/ $$| $$_/ $$_/ $$| $$$$$$$$| $$      
+                              | $$ \$$    $$ \$$   $$   $$ \$$     \| $$      
+                               \$$  \$$$$$$   \$$$$$\$$$$   \$$$$$$$ \$$      
+                                                                              
+                                                                              
+                                                                              ''')
+
+def account_format(data):
+    """Takes the account data and returns the printable format"""
+    account_name = data["name"]
+    acconut_country = data["country"]
+    return (f"name:{account_name}. and country:{acconut_country}")
+
+
+def check_answer(user_guess,data1,data2):
+    """Take a user's guess and the follower counts and returns if they got it right"""
+    if data1 > data2:
+        return user_guess == "a"
+    else:
+        return user_guess ==  "b"
+    
+score = 0
+should_continue = True
+while should_continue:
+    data1 = random.choice(data)
+    data2 = random.choice(data)
+    if data1 == data2:
+        data2 = random.choice(data)
+
+    print(f"Compare A: {account_format(data1)}")
+
+    print('''____   ____     
+    \   \ /   /_____
+    \   Y   /  ___/
+    \     /\___ \ 
+    \___//____  >
+                \/ ''')
+
+    print(f"Angaist B: {account_format(data2)}")
+
+    user_guess = input("Who has more followers?: A or B").lower()
+   
+
+    a_follower_count = data1["followers"]
+    b_follower_count = data2["followers"]
+
+    is_correct = check_answer(user_guess, a_follower_count,b_follower_count)
+
+    if is_correct:
+        score += 1
+        print(f"you are right. Current score is {score}")
+    else:
+        print(f"sorry that's wrong. Final score {score}")
+        should_continue = False
+
